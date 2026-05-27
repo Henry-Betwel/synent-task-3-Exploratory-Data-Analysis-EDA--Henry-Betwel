@@ -1,0 +1,92 @@
+# Netflix Dataset Exploratory Data Analysis (EDA)
+
+## Overview
+
+This project performs exploratory data analysis on the Netflix titles dataset. The analysis focuses on content mix, release and platform-addition trends, rating patterns, duration patterns, top countries, top genres, missing values, and correlations across derived numeric features.
+
+## Task
+
+**Task 3: Exploratory Data Analysis (EDA)**
+
+Dataset: `netflix_titles.csv`
+
+Objective: identify trends and patterns using summary statistics, correlation analysis, trend identification, and graphs.
+
+## Project Structure
+
+| File / Folder | Description |
+| --- | --- |
+| `netflix_titles.csv` | Source Netflix dataset |
+| `Explorer.ipynb` | Notebook version of the EDA |
+| `netflix_eda.py` | Reproducible Python script that generates tables, graphs, report, and notebook |
+| `outputs/figures/` | Saved graph images |
+| `outputs/tables/` | CSV outputs for summary statistics, correlations, trends, and category rankings |
+| `outputs/netflix_eda_insights.md` | Written insight summary with graph links |
+| `readme` | Project documentation |
+
+## How to Run
+
+Install the required Python libraries if needed:
+
+```bash
+pip install pandas numpy matplotlib seaborn notebook
+```
+
+Generate all outputs:
+
+```bash
+python netflix_eda.py
+```
+
+Open `Explorer.ipynb` to view and rerun the analysis interactively.
+
+## Analysis Workflow
+
+1. Load `netflix_titles.csv`.
+2. Clean date fields and fix rows where movie duration was stored in the rating column.
+3. Engineer analysis fields:
+   - `year_added`
+   - `month_added`
+   - `movie_duration_min`
+   - `tv_seasons`
+   - `content_age_at_add`
+   - `genre_count`
+   - `country_count`
+   - `cast_count`
+   - `primary_country`
+4. Generate summary statistics and missing-value tables.
+5. Identify trends by content type, year added, release year, country, genre, rating, duration, and month.
+6. Run correlation analysis on derived numeric fields.
+7. Save graphs and a written insights report.
+
+## Graphs Included
+
+| Graph | File |
+| --- | --- |
+| Content type distribution | `outputs/figures/content_type_distribution.png` |
+| Titles added by year | `outputs/figures/content_added_trend.png` |
+| Release year distribution | `outputs/figures/release_year_distribution.png` |
+| Top primary countries | `outputs/figures/top_primary_countries.png` |
+| Top genres/categories | `outputs/figures/top_genres.png` |
+| Rating distribution | `outputs/figures/rating_distribution.png` |
+| Duration and season distribution | `outputs/figures/duration_distribution.png` |
+| Monthly additions | `outputs/figures/monthly_additions.png` |
+| Correlation heatmap | `outputs/figures/correlation_heatmap.png` |
+
+## Key Insights
+
+- The dataset contains 8,807 titles: 6,131 movies and 2,676 TV Shows.
+- Movies dominate the catalog, representing about 69.6% of titles.
+- Netflix additions accelerated after 2015 and peaked in 2019 with 2,016 titles.
+- The 2021 count is partial because the dataset ends on September 25, 2021.
+- The catalog skews recent: the median release year is 2017, and about 75.7% of titles were added within five years of release.
+- The United States and India are the two leading primary production countries.
+- International Movies, Dramas, and Comedies are the most common categories.
+- TV-MA and TV-14 are the most common ratings and together represent about 61.0% of titles.
+- Movie duration has a median of 98 minutes, with most movies between 87 and 114 minutes.
+- Most TV Shows are short-running: the median is one season, and about 67.0% have one season.
+- Most derived numeric correlations are weak. The clearest non-trivial relationships are movie duration with genre count and cast count.
+
+## Conclusion
+
+The Netflix catalog in this dataset is movie-heavy, recent-release focused, internationally broad, and strongly weighted toward mature and teen audiences. Platform growth was especially rapid from 2016 through 2019, while the partial 2021 data should not be interpreted as a full-year decline.
